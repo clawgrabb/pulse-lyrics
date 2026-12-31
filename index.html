@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>Pulse • Lyrics tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <header>
+    <nav>
+      <strong
+        ><svg
+          viewBox="0 0 34 32"
+          width="36"
+          stroke="#ff7956"
+          stroke-width="4"
+          stroke-linecap="round"
+        >
+          <path d="M3 14v5m7-11v16m7-21v26m7-20v14m7-10v6" /></svg
+        >Pulse</strong
+      >
+      <button id="library" class="active" data-icon="library">Library</button>
+      <button id="mine" data-icon="check">My timings</button>
+      <button id="connect" data-icon="spotify">Connect Spotify</button>
+      <button
+        id="settings"
+        title="Settings"
+        aria-label="Settings"
+        data-icon="gear"
+      ></button>
+    </nav>
+  </header>
+  <main>
+    <section id="hero">
+      <canvas id="wave"></canvas>
+      <div id="eyebrow"><span></span> Demo library</div>
+      <h1>Liked Songs</h1>
+      <div id="summary"></div>
+    </section>
+    <div id="notice" role="status"></div>
+    <div id="filters"></div>
+    <div id="tools">
+      <label id="find"
+        ><input
+          type="search"
+          aria-label="Search"
+          placeholder="Search songs, artists, albums…"
+      /></label>
+      <label class="select" id="sourceBox"
+        ><select aria-label="Lyrics source" id="source">
+          <option value="">All sources</option>
+          <option>Apple Music</option>
+          <option>Community</option>
+          <option>Local TTML</option>
+          <option>Unknown</option>
+          <option>None</option>
+        </select></label
+      >
+      <label class="select" id="sortBox"
+        ><select aria-label="Sort order" id="sort">
+          <option value="pop">Most popular</option>
+          <option value="recent">Recently liked</option>
+          <option value="title">Song title</option>
+          <option value="artist">Artist</option>
+          <option value="album">Album</option>
+        </select></label
+      >
+      <button
+        id="exportBtn"
+        data-icon="download"
+        title="Export current view as CSV"
+        aria-label="Export CSV"
+      ></button>
+    </div>
+    <div class="table">
+      <div class="row head">
+        <span>#</span><span>Song</span><span>Album</span><span>Popularity</span
+        ><span>Sync status</span><span>Lyrics from</span><span>Spotify</span
+        ><span>Done</span>
+      </div>
+      <div id="rows"></div>
+    </div>
+    <footer>
+      <span id="count"></span>
+      <div id="pages"></div>
+    </footer>
+  </main>
+  <dialog>
+    <button id="close" aria-label="Close">×</button>
+    <article></article>
+  </dialog>
+  <script src="app.js"></script>
+</html>
